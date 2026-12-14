@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Т-Банк — Прозрачный сервис и Умный Комплаенс</title>
+    <style>
+        :root {
+            --bg-main: #F6F7F8;
+            --bg-white: #FFFFFF;
+            --bg-dark: #191C1F;
+            --t-yellow: #FFDD2D;
+            --t-yellow-hover: #FCC521;
+            --t-blue: #336FEE;
+            --t-green: #00B956;
+            --t-orange: #FF8A00;
+            --t-red: #F5222D;
+            --text-dark: #191C1F;
+            --text-gray: #667085;
+            --border-color: #E4E7EC;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-shield {
+            width: 34px;
+            height: 36px;
+            background: var(--t-yellow);
+            border-radius: 4px 4px 16px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        nav a:hover {
+            color: var(--text-dark);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-yellow {
+            background-color: var(--t-yellow);
+            color: var(--text-dark);
+        }
+
+        .btn-yellow:hover {
+            background-color: var(--t-yellow-hover);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: #F0F2F5;
+        }
+
+        .btn-dark {
+            background-color: var(--bg-dark);
+            color: #FFFFFF;
+        }
+
+        .btn-dark:hover {
+            background-color: #32373D;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 64px 0 48px;
+        }
+
+        .hero-card {
+            background: var(--bg-white);
+            border-radius: 28px;
+            padding: 52px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #FFF8D6;
+            color: #7A5C00;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text-gray);
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-metrics {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .metric-item {
+            background: var(--bg-white);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .metric-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .metric-val.green {
+            color: var(--t-green);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* 4 Key Improvements Cards */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #FFF8D6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        .feature-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--t-blue);
+            background: #EEF4FF;
+            padding: 5px 10px;
+            border-radius: 8px;
+            align-self: flex-start;
+        }
+
+        /* Interactive Cabinet Prototype */
+        .cabinet-wrapper {
+            background: var(--bg-white);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: var(--bg-main);
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--text-dark);
+            color: #FFFFFF;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Compliance Screen */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .alert-box {
+            background: #FFF9EB;
+            border: 1px solid #FFE299;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .timer-pill {
+            background: var(--t-orange);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 18px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checklist li {
+            background: var(--bg-white);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-ok {
+            color: var(--t-green);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .status-wait {
+            color: var(--t-orange);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .smart-score-card {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .progress-bar-bg {
+            height: 12px;
+            background: #E4E7EC;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 92%;
+            background: var(--t-green);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        /* Refunds Tracking Screen */
+        .tracker-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            border-top: 4px solid #D0D5DD;
+        }
+
+        .step-card.done {
+            border-top-color: var(--t-green);
+            background: #F2FBF6;
+        }
+
+        .step-card.current {
+            border-top-color: var(--t-yellow);
+            background: #FFFDF2;
+        }
+
+        .step-num {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+
+        /* Credit Holidays Toggle */
+        .holiday-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-main);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 54px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #CCC;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--t-green);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Priority Support SLA */
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .ticket-result {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Roadmap Table */
+        .roadmap-table-wrap {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--bg-dark);
+            color: #FFFFFF;
+            padding: 14px 16px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover td {
+            background: #FAFAFB;
+        }
+
+        .pill-done {
+            background: #E6F8EE;
+            color: #008A3E;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: #98A2B3;
+            padding: 44px 0;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .hero-card, .compliance-grid, .support-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-4, .tracker-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-4, .tracker-steps {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <div class="logo-shield">Т</div>
+            <span>Т-Банк <span style="font-weight: 400; color: #667085;">| Прозрачный сервис</span></span>
+        </a>
+        <nav>
+            <a href="#improvements">Ключевые доработки</a>
+            <a href="#cabinet">Личный кабинет (Прототип)</a>
+            <a href="#roadmap">Дорожная карта</a>
+        </nav>
+        <a href="#cabinet" class="btn btn-yellow">Открыть прототип</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-card">
+            <div>
+                <span class="badge">Релиз по технологической дорожной карте 2026</span>
+                <h1>Прозрачный комплаенс, быстрые возвраты и поддержка за 4 часа</h1>
+                <p>
+                    Обновлённый клиентский сервис Т-Банка: алгоритм «Умный Комплаенс» исключает внезапные блокировки по 115-ФЗ,
+                    возвраты через партнёров отслеживаются в реальном времени, а критичные обращения сразу попадают к старшему специалисту.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cabinet" class="btn btn-yellow">Протестировать личный кабинет</a>
+                    <a href="#roadmap" class="btn btn-outline">Смотреть этапы внедрения</a>
+                </div>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric-item">
+                    <div>
+                        <div class="metric-label">Регламент ответа по критичным кейсам</div>
+                        <div style="font-size: 12px; color: #667085;">CRM-маркировка приоритета</div>
+                    </div>
+                    <div class="metric-val green">≤ 4 часа</div>
+                </div>
+                <div class="metric-item">
+                    <div>
+                        <div class="metric-label">Уведомление до ограничения по 115-ФЗ</div>
+                        <div style="font-size: 12px; color: #667085;">Таймер и пошаговый чек-лист</div>
+                    </div>
+                    <div class="metric-val">48 часов</div>
+                </div>
+                <div class="metric-item">
+                    <div>
+                        <div class="metric-label">Защита при кредитных каникулах</div>
+                        <div style="font-size: 12px; color: #667085;">Автоблокировка ошибочных списаний</div>
+                    </div>
+                    <div class="metric-val green">100%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 Key Improvements -->
+    <section id="improvements">
+        <div class="section-header">
+            <h2>Что изменилось по итогам аудита проблемных точек</h2>
+            <p>Решения спроектированы по результатам анализа обращений клиентов и юридической проработки сценариев (Этапы 1–3).</p>
+        </div>
+
+        <div class="grid-4">
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Система «Умный Комплаенс»</h3>
+                    <p>Алгоритм анализирует историю клиента и автоматически распознаёт «прозрачные» операции, снижая ложные срабатывания по 115-ФЗ.</p>
+                </div>
+                <span class="feature-tag">Этап 3 • Data Science</span>
+            </div>
+
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Уведомление до блокировки</h3>
+                    <p>Вместо внезапной заморозки счёта клиент получает предупреждение с таймером обратного отсчёта и понятной инструкцией загрузки документов.</p>
+                </div>
+                <span class="feature-tag">Этап 2 • UX и Юристы</span>
+            </div>
+
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon">🔄</div>
+                    <h3>Трекинг возвратов от партнёров</h3>
+                    <p>Прозрачный статус возврата средств по покупкам через партнёров и маркетплейсы в реальном времени с точной датой зачисления.</p>
+                </div>
+                <span class="feature-tag">Этап 4 • Личный кабинет</span>
+            </div>
+
+            <div class="feature-card">
+                <div>
+                    <div class="feature-icon">⚡</div>
+                    <h3>Приоритетная поддержка ≤ 4 ч</h3>
+                    <p>Автоматическая маркировка критичных обращений в CRM и мгновенная эскалация к живому оператору без бесконечных ответов бота.</p>
+                </div>
+                <span class="feature-tag">Этап 5 • CRM и SLA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Prototype (Stage 4 & 5) -->
+    <section id="cabinet">
+        <div class="section-header">
+            <h2>Интерактивный прототип личного кабинета и новой поддержки</h2>
+            <p>Реализация Этапов 2, 4 и 5: проверьте работу новых сценариев для клиента.</p>
+        </div>
+
+        <div class="cabinet-wrapper">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'tab-compliance')">1. Умный Комплаенс (115-ФЗ)</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-refunds')">2. Трекинг возврата через партнёра</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-holidays')">3. Кредитные каникулы</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-support')">4. Приоритетный чат (SLA ≤ 4 ч)</button>
+            </div>
+
+            <!-- TAB 1: Compliance -->
+            <div id="tab-compliance" class="tab-content active">
+                <div class="compliance-grid">
+                    <div class="alert-box">
+                        <div class="alert-header">
+                            <strong style="font-size: 17px;">Предварительное уведомление по 115-ФЗ</strong>
+                            <span class="timer-pill" id="countdown">Осталось: 47:59:42</span>
+                        </div>
+                        <p style="font-size: 14px; color: #475467;">
+                            Счёт работает в обычном режиме. Чтобы избежать ограничений по переводу от 14.12.2026 на сумму 380 000 ₽, подтвердите источник средств по простой инструкции:
+                        </p>
+                        <ul class="checklist">
+                            <li>
+                                <span>1. Договор оказания услуг или чек самозанятого</span>
+                                <span class="status-ok" id="doc1-status">✓ Подтверждено</span>
+                            </li>
+                            <li>
+                                <span>2. Пояснение экономического смысла операции</span>
+                                <span class="status-wait" id="doc2-status">Ожидает подтверждения</span>
+                            </li>
+                        </ul>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-yellow" onclick="confirmComplianceDoc()">Подтвердить операцию в 1 клик</button>
+                            <button class="btn btn-outline" onclick="openTabById('tab-support')">Связаться с комплаенс-офицером</button>
+                        </div>
+                    </div>
+
+                    <div class="smart-score-card">
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Индекс прозрачности профиля</h3>
+                        <p style="font-size: 14px; color: var(--text-gray);">
+                            Алгоритм «Умный Комплаенс» проанализировал вашу историю за 3 года: 98% операций соответствуют профилю клиента.
+                        </p>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="score-bar"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600;">
+                            <span>Уровень доверия: Высокий (92/100)</span>
+                            <span style="color: var(--t-green);" id="score-badge">Автопроверка пройдена</span>
+                        </div>
+                        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0;">
+                        <p style="font-size: 13px; color: var(--text-gray);">
+                            <strong>Как это работает:</strong> система больше не блокирует типовые переводы между своими счетами, выплаты самозанятым и возвраты от проверенных партнёров без предварительного диалога.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Refunds -->
+            <div id="tab-refunds" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h3 style="font-size: 19px;">Заявка на возврат № R-89412 (Партнёр: Т-Путешествия / Авиабилеты)</h3>
+                        <p style="font-size: 14px; color: var(--text-gray);">Сумма к возврату: <strong>24 600 ₽</strong> • Ожидаемое зачисление: <strong>16 декабря 2026 до 18:00</strong></p>
+                    </div>
+                    <button class="btn btn-yellow" onclick="advanceRefund()">Обновить статус из шлюза партнёра</button>
+                </div>
+
+                <div class="tracker-steps" id="refund-steps">
+                    <div class="step-card done">
+                        <div class="step-num">ШАГ 1 • ВЫПОЛНЕНО</div>
+                        <strong>Заявка зафиксирована</strong>
+                        <p style="font-size: 13px; color: var(--text-gray); margin-top: 6px;">14.12.2026 в 10:15 — обращение автоматически зарегистрировано.</p>
+                    </div>
+                    <div class="step-card done">
+                        <div class="step-num">ШАГ 2 • ВЫПОЛНЕНО</div>
+                        <strong>Подтверждено партнёром</strong>
+                        <p style="font-size: 13px; color: var(--text-gray); margin-top: 6px;">14.12.2026 в 14:40 — реестр возврата получен банком.</p>
+                    </div>
+                    <div class="step-card current" id="step-3">
+                        <div class="step-num" id="step-3-label">ШАГ 3 • В ПРОЦЕССЕ</div>
+                        <strong>Межбанковский клиринг</strong>
+                        <p style="font-size: 13px; color: var(--text-gray); margin-top: 6px;">Проверка реквизитов и резервирование суммы на зачисление.</p>
+                    </div>
+                    <div class="step-card" id="step-4">
+                        <div class="step-num" id="step-4-label">ШАГ 4 • ОЖИДАЕТСЯ</div>
+                        <strong>Деньги на счёте</strong>
+                        <p style="font-size: 13px; color: var(--text-gray); margin-top: 6px;">Мгновенное поступление на карту Black без комиссии.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Credit Holidays -->
+            <div id="tab-holidays" class="tab-content">
+                <div class="holiday-box">
+                    <div style="max-width: 680px;">
+                        <h3 style="font-size: 19px; margin-bottom: 6px;">Защита от списаний в период кредитных каникул</h3>
+                        <p style="font-size: 14px; color: var(--text-gray);">
+                            По итогам аудита проблемных точек (Этап 1) устранены ошибочные автосписания регулярных платежей и комиссий во время активных кредитных каникул.
+                        </p>
+                        <div id="holiday-status-text" style="margin-top: 12px; font-weight: 600; color: var(--t-green); font-size: 14px;">
+                            ● Режим кредитных каникул активен до 14.06.2027. Автосписания по кредиту заблокированы.
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 14px; font-weight: 600;">Блокировка списаний</span>
+                        <label class="switch">
+                            <input type="checkbox" checked id="holiday-toggle" onchange="toggleHoliday()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Priority Support -->
+            <div id="tab-support" class="tab-content">
+                <div class="support-grid">
+                    <div>
+                        <h3 style="font-size: 18px; margin-bottom: 12px;">Обращение с автоматической CRM-маркировкой</h3>
+                        <div class="form-group">
+                            <label>Категория вопроса</label>
+                            <select class="form-control" id="ticket-category">
+                                <option value="115fz">Блокировка / запрос по 115-ФЗ (Критичный приоритет)</option>
+                                <option value="holidays">Списание при кредитных каникулах (Критичный приоритет)</option>
+                                <option value="refund">Задержка возврата через партнёра (Высокий приоритет)</option>
+                                <option value="other">Общий вопрос по продукту (Стандартный приоритет)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание ситуации</label>
+                            <textarea class="form-control" rows="3" id="ticket-text" placeholder="Опишите ситуацию — обращение сразу попадёт профильному специалисту без чат-бота..."></textarea>
+                        </div>
+                        <button class="btn btn-dark" onclick="createPriorityTicket()">Эскалировать живому оператору</button>
+                    </div>
+
+                    <div class="ticket-result" id="ticket-output">
+                        <span class="badge" style="align-self: flex-start;">Регламент SLA активен</span>
+                        <h4 style="font-size: 18px; margin-bottom: 8px;">Маршрутизация без ожидания</h4>
+                        <p style="font-size: 14px; color: var(--text-gray);">
+                            Выберите тему слева и отправьте обращение: система автоматически присвоит тег критичности в CRM и назначит профильного оператора с гарантированным ответом <strong>не позднее 4 часов</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap">
+        <div class="section-header">
+            <h2>Технологическая дорожная карта реализации</h2>
+            <p>Полный цикл внедрения доработок (8 этапов, срок реализации: 28 недель с 1 января, общий бюджет: 5 550 000 ₽).</p>
+        </div>
+
+        <div class="roadmap-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Этап</th>
+                        <th>Исполнитель</th>
+                        <th>Срок</th>
+                        <th>Стоимость</th>
+                        <th>Конечный результат</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Аудит проблем и разработка ТЗ</strong></td>
+                        <td>Продуктовый аналитик, Compliance-аналитик</td>
+                        <td>4 недели</td>
+                        <td>500 000 ₽</td>
+                        <td>Карта проблемных точек: 115-ФЗ, кредитные каникулы, возвраты через партнёров, скорость поддержки. Подробное ТЗ.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Проектирование прозрачных процессов</strong></td>
+                        <td>UX дизайнеры, Юристы</td>
+                        <td>1.5 мес.</td>
+                        <td>700 000 ₽</td>
+                        <td>Предварительное уведомление перед блокировкой, понятная инструкция по разблокировке, прозрачный трекинг возвратов.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Разработка системы «Умный Комплаенс»</strong></td>
+                        <td>Frontend разработчики, Data Science</td>
+                        <td>3 мес.</td>
+                        <td>1 500 000 ₽</td>
+                        <td>Алгоритм, снижающий ложные срабатывания 115-ФЗ: проверка истории клиента, распознавание «прозрачных» операций.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>Прототип новой поддержки и ЛК</strong></td>
+                        <td>QA-инженеры, фокус-группа</td>
+                        <td>1 мес.</td>
+                        <td>350 000 ₽</td>
+                        <td>Интерактивный прототип: таймер обратного отсчёта при блокировке, статус заявки в реальном времени, эскалация к оператору.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><strong>Интеграция и техническая оснастка</strong></td>
+                        <td>Интеграторы, Руководитель поддержки</td>
+                        <td>2 мес.</td>
+                        <td>900 000 ₽</td>
+                        <td>Интеграция с CRM для маркировки приоритетных обращений. Регламент ответа: ≤ 4 часа для критичных кейсов.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><strong>Производство тестовой партии</strong></td>
+                        <td>Команда разработки, Маркетинг</td>
+                        <td>3 недели</td>
+                        <td>400 000 ₽</td>
+                        <td>Запуск для 10% клиентов. Метрики: время разблокировки, NPS по 115-ФЗ, доля возвратов в срок.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><strong>Оценка качества тестовой партии</strong></td>
+                        <td>Product Owner, Аналитики</td>
+                        <td>3 недели</td>
+                        <td>200 000 ₽</td>
+                        <td>Отчёт об улучшениях, решение о готовности к полному релизу, устранение замечаний пилота.</td>
+                        <td><span class="pill-done">Выполнено</span></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>Производство промышленной партии</strong></td>
+                        <td>DevOps, Разработка, Техподдержка</td>
+                        <td>1.5 мес.</td>
+                        <td>1 000 000 ₽</td>
+                        <td>Раскатка на 100% клиентов, перевод поддержки на новые регламенты, мониторинг SLA и обучение персонала.</td>
+                        <td><span class="pill-done">Внедрено</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>
+            <strong style="color: #FFFFFF;">АО «ТБанк» — Центр прозрачного клиентского сервиса</strong>
+            <div style="margin-top: 4px;">Универсальная лицензия ЦБ РФ № 2673 • Прототип доработки сайта по технологической дорожной карте</div>
+        </div>
+        <div>© 2026 Т-Банк. Все права защищены.</div>
+    </div>
+</footer>
+
+<script>
+    // Tabs switching
+    function openTab(evt, tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (evt) evt.currentTarget.classList.add('active');
+    }
+
+    function openTabById(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        document.querySelectorAll('.tab-btn')[3].classList.add('active');
+    }
+
+    // Countdown timer for 115-FZ pre-notification
+    let totalSeconds = 47 * 3600 + 59 * 60 + 42;
+    setInterval(() => {
+        if (totalSeconds > 0) {
+            totalSeconds--;
+            const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('countdown');
+            if (el && !el.dataset.done) {
+                el.textContent = `Осталось: ${h}:${m}:${s}`;
+            }
+        }
+    }, 1000);
+
+    // Confirm compliance document
+    function confirmComplianceDoc() {
+        const st = document.getElementById('doc2-status');
+        st.textContent = '✓ Подтверждено';
+        st.className = 'status-ok';
+
+        const cd = document.getElementById('countdown');
+        cd.textContent = 'Ограничения сняты';
+        cd.style.background = '#00B956';
+        cd.dataset.done = 'true';
+
+        document.getElementById('score-bar').style.width = '100%';
+        document.getElementById('score-badge').textContent = 'Проверка завершена (100/100)';
+    }
+
+    // Advance refund status
+    function advanceRefund() {
+        const s3 = document.getElementById('step-3');
+        const s4 = document.getElementById('step-4');
+        s3.classList.remove('current');
+        s3.classList.add('done');
+        document.getElementById('step-3-label').textContent = 'ШАГ 3 • ВЫПОЛНЕНО';
+
+        s4.classList.add('done');
+        document.getElementById('step-4-label').textContent = 'ШАГ 4 • ВЫПОЛНЕНО';
+    }
+
+    // Credit holidays toggle
+    function toggleHoliday() {
+        const checked = document.getElementById('holiday-toggle').checked;
+        const txt = document.getElementById('holiday-status-text');
+        if (checked) {
+            txt.style.color = '#00B956';
+            txt.textContent = '● Режим кредитных каникул активен до 14.06.2027. Автосписания по кредиту заблокированы.';
+        } else {
+            txt.style.color = '#FF8A00';
+            txt.textContent = '● Защита приостановлена: включите переключатель, чтобы исключить ошибочные списания.';
+        }
+    }
+
+    // Priority ticket creation
+    function createPriorityTicket() {
+        const cat = document.getElementById('ticket-category').value;
+        const text = document.getElementById('ticket-text').value.trim() || 'Требуется проверка операции по счёту.';
+        const out = document.getElementById('ticket-output');
+
+        const map = {
+            '115fz': { sla: 'до 2 часов (Макс. SLA ≤ 4 ч)', tag: 'CRITICAL_115FZ', specialist: 'Старший комплаенс-аналитик' },
+            'holidays': { sla: 'до 1 часа (Макс. SLA ≤ 4 ч)', tag: 'CRITICAL_HOLIDAYS', specialist: 'Специалист кредитного сопровождения' },
+            'refund': { sla: 'до 3 часов (Макс. SLA ≤ 4 ч)', tag: 'HIGH_PARTNER_REFUND', specialist: 'Отдел расчётов с партнёрами' },
+            'other': { sla: 'до 4 часов', tag: 'STANDARD_SUPPORT', specialist: 'Персональный менеджер' }
+        };
+
+        const info = map[cat];
+        out.innerHTML = `
+            <span class="pill-done" style="align-self: flex-start; margin-bottom: 10px;">CRM-тег: ${info.tag}</span>
+            <h4 style="font-size: 18px; margin-bottom: 6px;">Обращение № Т-2026-9941 зарегистрировано</h4>
+            <p style="font-size: 14px; color: #191C1F; margin-bottom: 8px;"><strong>Назначен:</strong> ${info.specialist} (без чат-бота)</p>
+            <p style="font-size: 14px; color: #008A3E; margin-bottom: 8px;"><strong>Гарантированный срок ответа:</strong> ${info.sla}</p>
+            <p style="font-size: 13px; color: #667085;">Суть обращения: «${text}»</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
